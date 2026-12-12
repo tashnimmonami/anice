@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Website: start live preview",
+      "type": "shell",
+      "command": "pnpm dev --host 127.0.0.1",
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": false
+      },
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "vite",
+          "endsPattern": "Local:.*http://127\\.0\\.0\\.1:[0-9]+/"
+        }
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    }
+  ]
+}

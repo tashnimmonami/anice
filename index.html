@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Set the first frame before styles or the application load.
+      (() => {
+        let family;
+        let density;
+        let preference;
+        let blackCanvas;
+        try {
+          family = localStorage.getItem("anice.style-family");
+          density = localStorage.getItem("anice.density");
+          preference = localStorage.getItem("anice.appearance");
+          blackCanvas = localStorage.getItem("anice.black-canvas") === "true";
+        } catch {
+          // Device appearance still works when browser storage is unavailable.
+        }
+        const professional = family === "professional";
+        const dark =
+          preference === "dark" ||
+          (preference !== "light" &&
+            matchMedia("(prefers-color-scheme: dark)").matches);
+        const root = document.documentElement;
+        root.dataset.family = professional ? "professional" : "expressive";
+        root.dataset.density =
+          density === "compact" ? "compact" : "comfortable";
+        root.dataset.appearance = dark ? "dark" : "light";
+        root.toggleAttribute(
+          "data-black-canvas",
+          dark && !professional && blackCanvas,
+        );
+      })();
+    </script>
+    <style>
+      html {
+        color-scheme: light;
+        background: #faf8f2;
+      }
+      html[data-family="professional"] {
+        background: #f5f7fa;
+      }
+      html[data-appearance="dark"] {
+        color-scheme: dark;
+        background: #121116;
+      }
+      html[data-family="professional"][data-appearance="dark"] {
+        background: #0e131b;
+      }
+      html[data-black-canvas] {
+        background: #000;
+      }
+    </style>
+    <title>Workspace</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
