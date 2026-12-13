@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./workspace-fixture";
 
 function settings(page: Page) {
   return page.getByRole("dialog", { name: "Settings" });

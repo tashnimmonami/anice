@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./workspace-fixture";
 import { styles } from "../../src/app/appearance";
 
 test("Professional Dark starts before assets and keeps its slate canvas", async ({

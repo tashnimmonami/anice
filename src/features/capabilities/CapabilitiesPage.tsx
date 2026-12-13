@@ -1,8 +1,12 @@
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
-import { capabilities } from "../../app/capabilities";
+import { visibleCapabilities } from "../../app/capabilities";
 
-export function CapabilitiesPage() {
+export function CapabilitiesPage({
+  studentMode = false,
+}: {
+  studentMode?: boolean;
+}) {
   return (
     <>
       <header className="page-heading">
@@ -10,7 +14,7 @@ export function CapabilitiesPage() {
         <p>Available in this build</p>
       </header>
       <ul className="directory">
-        {capabilities.map((item) => (
+        {visibleCapabilities(studentMode).map((item) => (
           <li key={item.id}>
             <Link to={item.path}>
               <div>

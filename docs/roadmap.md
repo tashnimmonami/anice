@@ -24,7 +24,7 @@ The phases describe dependencies and outcomes. Prompt 01 sets the scope of the f
 | P04 · Knowledge management | Durable notes | Organize, find, link, export, back up and restore local notes. |
 | P05 · Rich capture | Documents, blobs and backups | Capture media and annotated material, reopen offline and recover it from a backup. |
 | P06 · Productivity | Durable records and preferences | Use local dashboards, timers and planning tools across reload and device sleep. |
-| P07 · Study | Notes and scheduling | Review due cards and analyze a user-supplied exam paper with source references. |
+| P07 · Study | Notes and scheduling | Use an optional curriculum and revision workspace, then review due cards and analyze a user-supplied exam paper with source references. |
 | P08 · Local AI | Local retrieval and provider boundaries | Evaluate hardware and models. Demonstrate scoped local assistance and explicit consent for external inference. |
 | P09 · Encrypted transport experiment | Durable updates, backup and recovery | Record a Matrix go/defer decision using the failure and convergence cases in ADR-004. |
 | P10 · Online workspaces | Accepted transport and permissions design | Opt into a self-hosted workspace and demonstrate authorized sync, editing and communication across devices. |
@@ -54,12 +54,13 @@ The phases describe dependencies and outcomes. Prompt 01 sets the scope of the f
 | UI-005 | P02 | Professional Dark preserves hierarchy and visible interactive states. | verified |
 | UI-013 | P02 | Select and persist all four style combinations, with family and appearance stored separately. | verified |
 | UI-014 | P02 | Exercise the shared component gallery across all four styles and verify rendered contrast, focus, and state indicators. | verified |
-| UI-006 | P02 | Preference onboarding offers all four choices and persists selection across reload. | planned |
-| UI-007 | P02 | Theme changes preserve routes and preferences. Extend verification to notes, selection, pending edits and running timers as they land. | planned |
+| UI-006 | P02 | First-run onboarding previews both families in Light, Dark and Match Device, supports independent density and text size, and remembers local continuation or skip. | verified |
+| UI-015 | P02 | Keep the optional self-described generation choice in device preferences. Edit or clear it in Settings and reset personalization without changing workspace data. | verified |
+| UI-007 | P02 | Theme changes preserve routes and preferences. A paused timer retains its elapsed time across a theme change. Extend the remaining coverage as features land. | in progress |
 | UI-008 | P01A | Collapse the desktop sidebar, navigate at mobile widths, switch views, search pages and open settings and quick capture by keyboard. | verified |
 | UI-009 | P01A | Inspect the Design Preview bento and component states, verify text and focus contrast and load all three licensed font families locally. | verified |
 | UI-010 | P01A | Adjust sample note text size in settings and recover the preference after reload. | verified |
-| WEB-003 | P03 | Install the PWA on a supported target and cold-start offline after the first load. | planned |
+| WEB-003 | P03 | Install the PWA on a supported target and cold-start offline after the first load. | in progress |
 | OSS-001 | P01 | Record license and compatibility for adopted dependencies. Resolve distribution license and notices before release. | verified |
 | GOV-001 | P01 | Review each delivered feature for free access, original UI and code, and donation independence. Disclose external operating costs wherever services are offered. | verified |
 
@@ -67,21 +68,33 @@ The phases describe dependencies and outcomes. Prompt 01 sets the scope of the f
 
 | ID | Phase | Requirement and acceptance check | Status |
 | --- | --- | --- | --- |
-| NOTE-001 | P03 | Create and reopen a formatted note without signing in or connecting to a network. | planned |
-| NOTE-002 | P03 | Edit and reorder typed blocks through Tiptap backed by one Y.Doc, then reload and undo supported edits. | planned |
-| NOTE-003 | P03 | Commit Yjs updates in IndexedDB. Test concurrent tabs, interrupted saves and retry without data loss. | planned |
-| NOTE-004 | P04 | Import and export supported Markdown constructs, report unsupported content and preserve the original on failure. | planned |
-| NOTE-005 | P04 | Derive HTML and PDF exports from the same stored note and verify content and ordering. | planned |
-| ORG-001 | P04 | Move a note between folders and reopen it by stable ID. | planned |
-| ORG-002 | P04 | Add, filter and remove tags after reload. | planned |
-| ORG-003 | P04 | Save a smart-folder query and see membership change after an edit. | planned |
-| ORG-004 | P04 | Follow links and backlinks after a target rename and handle a missing target. | planned |
-| ORG-005 | P04 | Find edited notes offline and recover equivalent results after rebuilding the index. | planned |
-| ORG-006 | P04 | Inspect a past version and restore it while retaining the intervening history. | planned |
-| ORG-007 | P04 | Trash and restore a note with its attachments. Confirm permanent deletion separately. | planned |
-| ORG-008 | P04 | Restore a versioned backup in a fresh workspace. Reject a corrupt archive without partial replacement. | planned |
-| ORG-009 | P04 | Explore an interactive knowledge graph, open a linked note and update edges after edits. | planned |
-| ORG-010 | P06 | Compute an activity heatmap from real local events and verify local-day boundaries. | planned |
+| NOTE-001 | P03 | Create and reopen a formatted note without signing in or connecting to a network. | verified |
+| NOTE-002 | P03 | Edit and reorder typed blocks through Tiptap backed by one Y.Doc, then reload and undo supported edits. Top-level blocks can move by drag or keyboard and changes are undoable. | verified |
+| NOTE-003 | P03 | Commit Yjs updates in IndexedDB. Test concurrent tabs, interrupted saves and retry without data loss. | verified |
+| NOTE-006 | P03 | Use portable storage and blob contracts, stable workspace and entity IDs, and atomic versioned migrations. | verified |
+| NOTE-007 | P03 | Show local commit and backup states independently, preserve drafts on quota failure, and keep synchronization off. | verified |
+| NOTE-008 | P03 | Create, open, rename and move notes to recoverable Trash. Offer quick creation, supported rich-text commands, counts, keyboard shortcuts and focus mode. | verified |
+| NOTE-009 | P03 | Open unsupported note content in read-only compatibility mode. Preserve the original Yjs blocks, marks and attributes and prevent older unsafe builds from writing. | verified |
+| NOTE-010 | P03 | Restore editor position and pending updates on a same-tab reload. Handle pasted content and show saving, saved and failed states. | verified |
+| NOTE-011 | P03 | Insert and edit checklists, tables, callouts, quotes, dividers and collapsible sections from the slash menu or block controls. Reopen them and preserve their state in a Yjs note file. | verified |
+| NOTE-012 | P03 | Move top-level blocks by drag or keyboard. Undo and redo a move without losing block content. | verified |
+| NOTE-013 | P03 | Keep two distinct notes open in split view with independent selection, scroll and saving. | verified |
+| NOTE-014 | P03 | Highlight fenced code, render local LaTeX and sanitized Mermaid, and preserve source in the canonical document. | verified |
+| WEB-006 | P03 | Precache a coherent version of the app shell and keep a waiting worker from reloading an active editor. | verified |
+| NOTE-004 | P04 | Stage Markdown import, export supported constructs, disclose conversion losses and preserve existing notes on failure. | verified |
+| NOTE-005 | P04 | Stage sanitized HTML import and derive HTML, PDF and print output from the same stored note. Verify content and ordering. | verified |
+| NOTE-015 | P04 | Find literal text in the note body, review each bulk replacement, reject stale previews and undo the applied batch. | verified |
+| ORG-001 | P04 | Move a note between folders and reopen it by stable ID. | verified |
+| ORG-002 | P04 | Add, filter and remove tags after reload. | verified |
+| ORG-003 | P04 | Save a smart-folder query and see membership change after an edit. | verified |
+| ORG-004 | P04 | Follow links and backlinks after a target rename and handle a missing target. | verified |
+| ORG-005 | P04 | Find edited notes offline, recover equivalent results after rebuilding the index, and measure query responsiveness and scope isolation in a representative local library. | verified |
+| ORG-006 | P04 | Preview and compare immutable checkpoints, then repeatedly restore as new versions while retaining intervening history. | verified |
+| ORG-007 | P04 | Recover trashed notes and attachments by stable ID, confirm permanent deletion separately, and enforce workspace retention, privacy and deletion markers. | verified |
+| ORG-008 | P04 | Restore and compare a full workspace archive offline in a clean installation. Reject unsafe, corrupt and duplicate archives without partial replacement. | verified |
+| ORG-009 | P04 | Explore local and workspace 2D graphs from committed note links, navigate by keyboard and recover saved positions. | verified |
+| ORG-010 | P06 | Compute a private annual activity heatmap and reports from durable local events and verify date boundaries. | verified |
+| ORG-011 | P04 | Remember a local backup interval and verify automatic writes while Local notes is visible in a browser with folder permission. | verified |
 
 ## Capture, media and mathematics
 
@@ -103,21 +116,41 @@ The phases describe dependencies and outcomes. Prompt 01 sets the scope of the f
 
 | ID | Phase | Requirement and acceptance check | Status |
 | --- | --- | --- | --- |
-| WORK-001 | P06 | Customize a dashboard and recover its layout after reload. | planned |
-| WORK-002 | P06 | Add, configure and remove dashboard widgets independently. | planned |
-| WORK-003 | P06 | Run a Pomodoro work/break cycle across backgrounding. | planned |
-| WORK-004 | P06 | Resume a countdown at the correct remaining time after sleep. | planned |
-| WORK-005 | P06 | Display a clock with the selected time zone. | planned |
-| WORK-006 | P06 | Start, pause and resume a stopwatch without counting paused time. | planned |
-| WORK-007 | P06 | Create, schedule and complete persisted tasks. | planned |
-| WORK-008 | P06 | Show dated items on the correct calendar day across time zones. | planned |
-| WORK-009 | P06 | Schedule and cancel a reminder with an accurate platform capability or permission state. | planned |
-| WORK-010 | P06 | Track habit completions and verify day-boundary behavior. | planned |
-| WORK-011 | P06 | Edit a goal and derive progress from persisted records. | planned |
-| STUDY-001 | P07 | Enter and leave Student Mode with the same underlying workspace. | planned |
-| STUDY-002 | P07 | Create, edit and review local flashcards linked to source material. | planned |
-| STUDY-003 | P07 | Rate a review and reproduce its next due date with the clock under test. | planned |
+| WORK-001 | P06 | Move and resize dashboard widgets by pointer or keyboard and recover the layout after reload. | verified |
+| WORK-002 | P06 | Add or remove workspace and device widgets through a shared registry without altering their underlying records. | verified |
+| WORK-003 | P06 | Run a Pomodoro work/break cycle across backgrounding. | verified |
+| WORK-004 | P06 | Recompute countdown status from the current time at midnight and after suspension. | verified |
+| WORK-005 | P06 | Display a clock with the selected time zone. | verified |
+| WORK-006 | P06 | Start, pause and resume a stopwatch without counting paused time. | verified |
+| WORK-007 | P06 | Create, edit, complete and delete persisted tasks and subtasks. Advance recurring occurrences by stable task ID. | verified |
+| WORK-008 | P06 | Show civil deadlines and exact-time tasks in daily, weekly and monthly calendar layouts across time zones. | verified |
+| WORK-009 | P06 | Show due in-app reminders and request browser notification permission only after explicit opt-in. | verified |
+| WORK-010 | P06 | Schedule daily, weekly or weekday habits, record skips and completions, and preserve history through schedule edits and local day boundaries. | verified |
+| WORK-011 | P06 | Link and edit goals, preserve previous completion rules, and display measured completion separately from self-assessment. | verified |
+| WORK-012 | P06 | Save workspace task filters and follow links to notes, folders, projects and countdowns. | verified |
+| WORK-013 | P06 | Persist one completion event per occurrence, preserve events in backups, and define the future team assignment contract. | verified |
+| WORK-014 | P06 | Use the same Pomodoro in Focus Room with a session goal, optional fullscreen and licensed ambient sound. | verified |
+| WORK-015 | P06 | Restore a timestamp-based timer after a reload or simulated suspension, distinguish session outcomes and commit once across tabs. Expose a timer port for widgets. | verified |
+| WORK-016 | P06 | Create, edit, pin, archive, complete and delete event countdowns with civil or exact targets and local note or task links. | verified |
+| WORK-017 | P06 | Authorize and revoke a persistent countdown widget snapshot and conceal the title by default. | verified |
+| WORK-018 | P06 | Commit one activity contribution per completed focus session and preserve corrections and exclusions across reload. | verified |
+| WORK-019 | P06 | Log manual activity and review accessible day details, a timeline, period reports and a yearly recap. | verified |
+| WORK-020 | P06 | Move one persisted task between Kanban statuses and Eisenhower quadrants, including within a project. | verified |
+| WORK-021 | P06 | Complete linked milestones under explicit rules, archive and restore projects, and preserve milestone and habit activity in backups. | verified |
+| WORK-022 | P06 | Surface habit reminders and milestone completions in dashboard widgets and count completed occurrences and milestones in the activity heatmap. | verified |
+| STUDY-001 | P07 | Enable and disable Student Mode on the same workspace, with study navigation hidden by default. | verified |
+| STUDY-002 | P07 | Create, edit and review local flashcards linked to source material. | verified |
+| STUDY-003 | P07 | Rate a review and reproduce its next due date with the clock under test. | verified |
 | STUDY-004 | P07 | Analyze previous-year exam questions, group recurring topics and trace findings to supplied questions. | planned |
+| STUDY-005 | P06 | Save an examination subject and link its revision plan to a local note or task. | verified |
+| STUDY-006 | P06 | Create a learning roadmap and organize its source links and ordered milestone steps. | verified |
+| STUDY-007 | P07 | Organize courses, semesters and subjects, then link lecture notes, notebooks, assignments, exams, deadlines, focus sessions and learning plans. | verified |
+| STUDY-008 | P07 | Track syllabus completion and retain stable topic and question reference IDs through edits and backup restore. | verified |
+| STUDY-009 | P07 | Preview distribution across available days, move a selected topic, and recover the manual revision plan offline. | verified |
+| STUDY-010 | P07 | Set institution attendance and grade rules, inspect assumptions and validation, and calculate semester GPA and course CGPA. | verified |
+| STUDY-011 | P07 | Practice a scoped, randomized quiz offline, inspect explanations and retry missed questions. | verified |
+| STUDY-012 | P07 | Inspect measured topic and note progress, revision attempts and a separate saved self-assessment in Graph. | verified |
+| STUDY-013 | P07 | Open decks from exams, find scheduled reviews in Tasks and Calendar, and inspect review activity in Activity and dashboard widgets. | verified |
 
 ## AI, online services and collaboration
 

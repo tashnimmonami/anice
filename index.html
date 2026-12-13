@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <script>
       // Set the first frame before styles or the application load.
       (() => {
@@ -16,6 +17,23 @@
           density = localStorage.getItem("anice.density");
           preference = localStorage.getItem("anice.appearance");
           blackCanvas = localStorage.getItem("anice.black-canvas") === "true";
+
+          const raw = localStorage.getItem("anice.personalization");
+          if (raw) {
+            const stored = JSON.parse(raw);
+            if (stored?.version === 1) {
+              family = stored.family;
+              density = stored.density;
+              preference = stored.preference;
+              blackCanvas = stored.blackCanvas === true;
+            } else if (
+              typeof stored?.version === "number" &&
+              stored.version > 1
+            ) {
+              family = density = preference = undefined;
+              blackCanvas = false;
+            }
+          }
         } catch {
           // Device appearance still works when browser storage is unavailable.
         }

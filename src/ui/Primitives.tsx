@@ -2,8 +2,7 @@ import {
   useId,
   useRef,
   useState,
-  type ButtonHTMLAttributes,
-  type InputHTMLAttributes,
+  type ComponentPropsWithRef,
   type ReactNode,
 } from "react";
 import { X } from "lucide-react";
@@ -11,7 +10,7 @@ import { X } from "lucide-react";
 export function Button({
   className = "",
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement>) {
+}: ComponentPropsWithRef<"button">) {
   return <button type="button" {...props} className={"button " + className} />;
 }
 
@@ -25,7 +24,7 @@ export function Card({
   return <section className={"card " + className}>{children}</section>;
 }
 
-export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
+export function Input(props: ComponentPropsWithRef<"input">) {
   return <input {...props} className="input" />;
 }
 

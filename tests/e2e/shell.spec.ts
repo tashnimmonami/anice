@@ -1,5 +1,5 @@
-import { expect, test } from "@playwright/test";
-import { capabilities } from "../../src/app/capabilities";
+import { expect, test } from "./workspace-fixture";
+import { capabilities, focusRoom } from "../../src/app/capabilities";
 import branding from "../../config/branding.json" with { type: "json" };
 
 test("keyboard entry, route focus and browser history", async ({ page }) => {
@@ -71,6 +71,15 @@ test("small-screen navigation fits and reaches every destination", async ({
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(320);
+    if (item.id === focusRoom.id) {
+      await expect(
+        page.getByRole("navigation", { name: "Workspace" }),
+      ).toBeHidden();
+      await page.getByRole("link", { name: "Exit Focus Room" }).click();
+      await expect(
+        page.getByRole("navigation", { name: "Workspace" }),
+      ).toBeVisible();
+    }
   }
 });
 

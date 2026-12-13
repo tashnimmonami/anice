@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./workspace-fixture";
 
 for (const width of [320, 820, 1440]) {
   test(
@@ -121,10 +121,13 @@ test("keyboard search, workspace switching, tabs and dialog focus", async ({
   const capture = page.getByRole("button", { name: "Quick capture" });
   await capture.focus();
   await capture.press("Enter");
+  const localNotes = page
+    .getByRole("dialog", { name: "Quick capture" })
+    .getByRole("link", { name: "Open local notes" });
+  await expect(localNotes).toBeVisible();
+  await localNotes.press("Enter");
   await expect(
-    page
-      .getByRole("dialog", { name: "Quick capture" })
-      .getByText(/Saving notes is planned/),
+    page.getByRole("heading", { name: "Local notes", level: 1 }),
   ).toBeVisible();
 });
 

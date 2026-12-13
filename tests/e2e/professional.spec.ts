@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./workspace-fixture";
 
 test("Professional Light starts before application assets on a dark device", async ({
   page,

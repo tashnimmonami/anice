@@ -1,7 +1,7 @@
 import { Component, type ReactNode } from "react";
 
 export class ErrorBoundary extends Component<
-  { children: ReactNode },
+  { children: ReactNode; fallback?: ReactNode },
   { failed: boolean }
 > {
   state = { failed: false };
@@ -11,13 +11,15 @@ export class ErrorBoundary extends Component<
   render() {
     if (this.state.failed)
       return (
-        <section className="error-panel" role="alert">
-          <h1>This page couldn’t open</h1>
-          <p>Return to the overview to reload the workspace.</p>
-          <a className="action" href="/">
-            Return to overview
-          </a>
-        </section>
+        this.props.fallback ?? (
+          <section className="error-panel" role="alert">
+            <h1>This page couldn’t open</h1>
+            <p>Return to the overview to reload the workspace.</p>
+            <a className="action" href="/">
+              Return to overview
+            </a>
+          </section>
+        )
       );
     return this.props.children;
   }
